@@ -1,7 +1,7 @@
 export const site = {
   name: 'Yuri Brunetto',
   role: 'Senior Software Engineer',
-  bio: 'I am a software engineer in Florianópolis, Brazil. I have written software since 2012, from websites and UI design to full-stack React, TypeScript, and Node.js. I now build SaaS platforms, dashboards, and AI features, such as a Gemini assistant that answers from internal company documents.',
+  bio: 'I am a software engineer in Florianópolis, Brazil. Since 2012 I have designed and built websites, interfaces, and full-stack React, TypeScript, and Node.js applications. Today I build SaaS platforms, dashboards, AI assistants that answer from internal company documents, plus desktop overlays that keep the next step in view.',
   location: 'Florianópolis, Brazil — remote, UTC−3',
   availability: 'Open to senior software engineer roles',
   // Set the path to the portrait file, for example '/portrait.webp'.
