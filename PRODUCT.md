@@ -28,7 +28,7 @@ The page is one static route. It deploys to Vercel. The owner edits the data fil
 - Astro 7 with the static output. Vercel builds it.
 - No client JavaScript. No webfont. No third-party host.
 - The page is dark at all times, with no theme toggle.
-- One portrait image. The file is not supplied yet.
+- One portrait image at `public/portrait.jpg`, 576×576, shown as a 96px circle.
 - The HTML budget is 14 KB. The CSS budget is 4 KB.
 
 ## Brand Commitments
@@ -39,6 +39,7 @@ The copy is English and plain. The page is for a person, not for a company.
 ## Evidence on Hand
 
 - The biography, the location line, and the availability line in `src/data/site.ts`.
+- The portrait at `public/portrait.jpg`.
 - Three project entries with GitHub links in `src/data/projects.ts`.
 - The CV at `public/cv-yuri-brunetto.pdf`.
 - No testimonials, logos, or case studies. Future work must not invent them.

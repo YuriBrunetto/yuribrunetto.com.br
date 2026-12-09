@@ -6,7 +6,7 @@ export const site = {
   availability: 'Open to senior software engineer roles',
   // Set the path to the portrait file, for example '/portrait.webp'.
   // An empty string shows a plain color block in the same shape.
-  portrait: '' as string,
+  portrait: '/portrait.jpg' as string,
   email: 'brunettoyuri@gmail.com',
   github: 'https://github.com/yuribrunetto',
   linkedin: 'https://www.linkedin.com/in/yuribrunetto/',
