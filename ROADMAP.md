@@ -55,7 +55,7 @@ Check: `npm run check` exits with code 0.
 This phase runs by hand, outside the agent.
 
 - [ ] Push the repository to GitHub.
-- [ ] Create the Cloudflare Pages project.
+- [ ] Create the Vercel project.
 - [ ] Add the custom domain.
 - [ ] Check the DNS record.
 

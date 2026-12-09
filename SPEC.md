@@ -5,7 +5,7 @@
 This repository holds the personal portfolio of Yuri Brunetto.
 The site is one static page.
 The site uses Astro 7 and it ships no client JavaScript.
-The site deploys to Cloudflare Pages.
+The site deploys to Vercel.
 
 ## 2. Design intent
 
@@ -160,11 +160,12 @@ The script fails the run when any of these conditions is true:
 
 ## 12. Deploy
 
-Cloudflare Pages settings:
+Vercel settings:
 
+- Framework preset: Astro
 - Build command: `npm run build`
 - Output directory: `dist`
 - Node version: 22 or newer
 
 Add `yuribrunetto.com.br` as the custom domain.
-Point the DNS record at Cloudflare before the first deploy.
+Point the DNS record at Vercel before the first deploy.
