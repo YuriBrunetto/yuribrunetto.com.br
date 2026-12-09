@@ -59,6 +59,16 @@ These rules hold for every change. A change that breaks one is wrong, even if it
 - Do not use a semicolon. Write two sentences.
 - Do not add a marketing adjective. State the measurement instead.
 
+## Prompt language
+
+Use the `asd-ste100` skill for every English text you write in this project.
+This text includes your replies, commit messages, code comments, and documents.
+Use Strict mode for an instruction, an error message, or a tool description.
+Use STE-flavored mode for prose, such as a README or a pull-request note.
+When the user asks you to write a prompt, apply Strict mode to that prompt.
+Load the skill before you write the text.
+The skill is in `.agents/skills/asd-ste100`.
+
 ## When a change needs a new dependency
 
 Ask before you add one.
