@@ -1,0 +1,65 @@
+# AGENTS
+
+Read `SPEC.md` before you change the site.
+`SPEC.md` holds the requirements. This file holds the procedure.
+
+## Commands
+
+| task | command |
+| --- | --- |
+| install | `npm install` |
+| develop | `npm run dev` |
+| build | `npm run build` |
+| check | `npm run check` |
+| preview the build | `npm run preview` |
+
+Run `npm run check` before you report a change.
+Do not report a change until the command exits with code 0.
+
+## Invariants
+
+These rules hold for every change. A change that breaks one is wrong, even if it looks better.
+
+1. Send no client JavaScript. `dist/` holds no `.js` file.
+2. Load no webfont. Use the system Arial stack.
+3. Make no third-party request. The page contacts no other host.
+4. Keep the page dark. Do not add a theme toggle or a light theme.
+5. Keep the page one route. Do not add a page without a change to `SPEC.md`.
+6. Keep the HTML under 14 KB and the CSS under 4 KB.
+7. Keep every link underlined and give every focus state a visible ring.
+
+## File map
+
+| path | holds |
+| --- | --- |
+| `src/data/site.ts` | name, biography, contact URLs |
+| `src/data/work.ts` | the ordered work history |
+| `src/data/projects.ts` | the ordered project list |
+| `src/layouts/Page.astro` | document head, body shell, slots |
+| `src/pages/index.astro` | the only content page |
+| `src/pages/404.astro` | the error page |
+| `src/styles/global.css` | every style rule |
+| `scripts/check-size.mjs` | the build budget check |
+| `public/` | static files, copied as they are |
+
+## Procedure
+
+1. Read the task and find the affected file in the file map.
+2. Change the smallest number of files that completes the task.
+3. Run `npm run check`.
+4. Repair every finding. Run the check again.
+5. Report the files you changed and the check result.
+
+## Content rules
+
+- Write the copy in English.
+- Keep the biography at three sentences or fewer.
+- Keep one job note to one line.
+- Use a plain verb where a noun phrase would do. Write "build the page", not "perform a build of the page".
+- Do not use a semicolon. Write two sentences.
+- Do not add a marketing adjective. State the measurement instead.
+
+## When a change needs a new dependency
+
+Ask before you add one.
+Most tasks need no dependency. The site uses Astro, TypeScript, and nothing else.
