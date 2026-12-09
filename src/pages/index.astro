@@ -1,0 +1,67 @@
+---
+import Page from '../layouts/Page.astro';
+import { site } from '../data/site';
+import { work } from '../data/work';
+import { projects } from '../data/projects';
+
+const title = `${site.name} — ${site.role}`;
+---
+
+<Page title={title} description={site.bio}>
+  <h1>{site.name}</h1>
+  <p>{site.bio}</p>
+  <p class="meta">{site.location}</p>
+
+  <h2 id="projects">Projects</h2>
+  <ol class="projects" aria-labelledby="projects">
+    {
+      projects.map((project) => (
+        <li>
+          <a href={project.href} target="_blank" rel="noopener noreferrer">
+            {project.name}
+          </a>{' '}
+          <span class="muted">{project.summary}</span>
+        </li>
+      ))
+    }
+  </ol>
+
+  <h2 id="work">Work</h2>
+  <ol class="work" aria-labelledby="work">
+    {
+      work.map((job) => (
+        <li>
+          <div class="entry">
+            <p class="period">
+              {job.end === 'now' ? (
+                <>
+                  <time datetime={job.start}>{job.start}</time>–now
+                </>
+              ) : (
+                <>
+                  <time datetime={job.start}>{job.start}</time>–<time datetime={job.end}>{job.end}</time>
+                </>
+              )}
+            </p>
+            <div class="job">
+              <p class="job-line">
+                {job.role} <span class="muted">at {job.company}</span>
+              </p>
+              {job.note && <p class="note">{job.note}</p>}
+            </div>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+
+  <p class="closing">
+    {site.availability} — <a href={`mailto:${site.email}`}>write to me</a>.
+  </p>
+
+  <footer>
+    <a href={`mailto:${site.email}`}>Email</a>
+    <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </footer>
+</Page>
