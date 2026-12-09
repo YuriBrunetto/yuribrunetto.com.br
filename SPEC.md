@@ -9,11 +9,11 @@ The site deploys to Cloudflare Pages.
 
 ## 2. Design intent
 
-The typography copies a web page from 2001.
-The rasterizer stays modern, because browsers cannot reproduce GDI bitmap hinting.
-So the reference is the set of typographic decisions from that period:
+The typography is a quiet editorial serif.
+The reference is a printed page.
+The page holds these decisions:
 
-- small Arial at a tight leading
+- one serif family at 14px with a normal leading
 - one hairline color for rules
 - no border radius, no shadow, no gradient, no animation
 - native underline on links
@@ -104,13 +104,13 @@ The stylesheet inlines into the document head at build time.
 
 | element | size | weight | other |
 | --- | --- | --- | --- |
-| body | 14px | 400 | line-height 1.45, letter-spacing 0 |
+| body | 14px | 400 | line-height 1.5, letter-spacing 0 |
 | `h1` | 18px | 700 | margin-bottom 6px |
 | `h2` | 14px | 700 | margin-top 40px |
 | meta, dates and summaries | 13px | 400 | color `--muted` |
 | measure | — | — | `max-width: 34rem` |
 
-The font stack is `Arial, "Helvetica Neue", Helvetica, sans-serif`.
+The font stack is `Georgia, "Iowan Old Style", "Times New Roman", serif`.
 The build loads no webfont.
 
 ## 8. Interaction

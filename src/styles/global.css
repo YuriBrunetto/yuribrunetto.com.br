@@ -12,7 +12,7 @@
   --visited: #c58af9;
   --focus: #ffffff;
 
-  --sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
   --measure: 34rem;
 }
 
@@ -34,7 +34,7 @@ body {
   padding: 4rem 1.5rem 5rem;
   background: var(--bg);
   color: var(--fg);
-  font: 400 14px/1.45 var(--sans);
+  font: 400 14px/1.5 var(--serif);
   letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

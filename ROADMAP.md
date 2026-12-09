@@ -27,7 +27,7 @@ Check: `npm run build` produces `dist/` without an error.
 - [x] Add `color-scheme: dark` and the theme color meta tag.
 - [x] Add the print stylesheet.
 
-Check: a blank page renders with the dark palette and Arial at 14px.
+Check: a blank page renders with the dark palette and the serif stack at 14px.
 
 ## Phase 4 — Content
 
