@@ -54,9 +54,9 @@ Check: `npm run check` exits with code 0.
 
 This phase runs by hand, outside the agent.
 
-- [ ] Push the repository to GitHub.
-- [ ] Create the Vercel project.
-- [ ] Add the custom domain.
+- [x] Push the repository to GitHub.
+- [x] Create the Vercel project.
+- [x] Add the custom domain.
 - [ ] Check the DNS record.
 
 Check: the production URL answers with the page and no redirect loop.
