@@ -9,16 +9,18 @@ The site deploys to Vercel.
 
 ## 2. Design intent
 
-The typography is a quiet editorial serif.
-The reference is a printed page.
+The typography is a technical monospace.
+The reference is a terminal session and a printed CV.
 The page holds these decisions:
 
-- one serif family at 14px with a normal leading
+- one monospace family at 17px with a relaxed leading
 - one hairline color for rules
-- no border radius, no shadow, no gradient, no animation
+- one round portrait beside the name and the biography
+- no border radius except the portrait, no shadow, no gradient, no animation
 - native underline on links
 
 The palette is dark. The page is dark at all times, with no toggle.
+The background is `#111111`.
 
 ## 3. Routes
 
@@ -36,17 +38,18 @@ There is no feed, because the site has no articles.
 
 The `/` page shows these items in this order:
 
-1. The name, as an `h1`.
-2. The biography, as one `p`. It has three sentences or fewer.
-3. The location line, as one `p` with the class `meta`.
-4. The heading `Projects`, as an `h2`.
-5. The project list, as an `ol`. Each item holds a project name as a link and a one-line summary.
-6. The heading `Work`, as an `h2`.
-7. The work history, as an `ol`. Each item holds a role, a company, and a period.
+1. One `header` element with the class `intro`. It holds the portrait and the text column.
+2. The portrait, as the first child of the header. It is a round block of 96px. It holds the `img` element when `site.portrait` has a path, and a plain color block when it does not.
+3. The name, as an `h1`.
+4. The biography, as one `p` with the class `bio`. It has three sentences or fewer.
+5. The location line, as one `p` with the class `meta`.
+6. The heading `Projects`, as an `h2`.
+7. The project list, as an `ol`. Each item holds a project name as a link, and a one-line summary on the next line.
 8. The availability line, as one `p` with the class `closing`. It holds one sentence and one `mailto` link.
 9. Three contact links, inside `footer`.
 
 The page has no navigation. One page needs no navigation.
+The page has no work history.
 
 ## 5. Data model
 
@@ -59,21 +62,10 @@ The page has no navigation. One page needs no navigation.
 | `bio` | `string` | the biography, plain text |
 | `location` | `string` | where the person works from, one line |
 | `availability` | `string` | the role the person is open to, one line |
+| `portrait` | `string` | path from the site root to the portrait file, or an empty string |
 | `email` | `string` | address for the `mailto` link |
 | `github` | `string` | absolute profile URL |
 | `linkedin` | `string` | absolute profile URL |
-
-`src/data/work.ts` exports the array `work`. Each entry has these fields:
-
-| field | type | meaning |
-| --- | --- | --- |
-| `company` | `string` | employer name |
-| `role` | `string` | job title |
-| `start` | `string` | year, four digits |
-| `end` | `string` | year, or the string `now` |
-| `note` | `string` | optional, one line, omitted by default |
-
-The page shows the array in the written order. Put the newest job first.
 
 `src/data/projects.ts` exports the array `projects`. Each entry has these fields:
 
@@ -89,11 +81,11 @@ The page shows the array in the written order.
 
 Define these tokens on `:root`:
 
-- `--bg: #212121`
+- `--bg: #111111`
 - `--fg: #ededed`
 - `--fg-strong: #ffffff`
 - `--muted: #9e9e9e`
-- `--rule: #383838`
+- `--rule: #2f2f2f`
 - `--link: #8ab4f8`
 - `--visited: #c58af9`
 - `--focus: #ffffff`
@@ -104,13 +96,15 @@ The stylesheet inlines into the document head at build time.
 
 | element | size | weight | other |
 | --- | --- | --- | --- |
-| body | 14px | 400 | line-height 1.5, letter-spacing 0 |
-| `h1` | 18px | 700 | margin-bottom 6px |
-| `h2` | 14px | 700 | margin-top 40px |
-| meta, dates and summaries | 13px | 400 | color `--muted` |
-| measure | — | — | `max-width: 34rem` |
+| body | 17px | 400 | line-height 1.55, letter-spacing 0 |
+| `h1` | 30px | 700 | line-height 1.15, letter-spacing −0.02em, margin-bottom 12px |
+| `h2` | 13px | 700 | uppercase, letter-spacing 0.08em, color `--muted`, margin-top 56px |
+| bio | 21px | 400 | line-height 1.45, letter-spacing −0.01em |
+| meta and summaries | 15px | 400 | color `--muted` |
+| portrait | 96px | — | round, 72px below 30rem |
+| measure | — | — | `max-width: 38rem` |
 
-The font stack is `Georgia, "Iowan Old Style", "Times New Roman", serif`.
+The font stack is `ui-monospace, "SF Mono", Menlo, Consolas, monospace`.
 The build loads no webfont.
 
 ## 8. Interaction
@@ -122,14 +116,14 @@ A focus ring is always visible and it uses the `--focus` color.
 
 ## 9. Accessibility floor
 
-Measure each pair against the `#212121` background:
+Measure each pair against the `#111111` background:
 
 | pair | ratio | AA normal text |
 | --- | --- | --- |
-| `--fg` | 13.9:1 | pass |
-| `--muted` | 6.1:1 | pass |
-| `--link` | 7.7:1 | pass |
-| `--visited` | 6.5:1 | pass |
+| `--fg` | 16.1:1 | pass |
+| `--muted` | 7.1:1 | pass |
+| `--link` | 9.0:1 | pass |
+| `--visited` | 7.5:1 | pass |
 
 Rules:
 
@@ -137,12 +131,13 @@ Rules:
 - Keep the document language as `en`.
 - Keep a visible focus ring. Do not remove the outline.
 - Give every link text that makes sense without context.
+- Give the portrait an empty `alt` attribute. The name already sits beside it.
 
 ## 10. Non-goals
 
 - No light theme.
 - No theme toggle.
-- No image, avatar, or logo.
+- No image except the one portrait.
 - No analytics, tracker, or cookie.
 - No comment system.
 - No content management system.

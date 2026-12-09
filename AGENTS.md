@@ -21,7 +21,7 @@ Do not report a change until the command exits with code 0.
 These rules hold for every change. A change that breaks one is wrong, even if it looks better.
 
 1. Send no client JavaScript. `dist/` holds no `.js` file.
-2. Load no webfont. Use the system serif stack.
+2. Load no webfont. Use the system monospace stack.
 3. Make no third-party request. The page contacts no other host.
 4. Keep the page dark. Do not add a theme toggle or a light theme.
 5. Keep the page one route. Do not add a page without a change to `SPEC.md`.
@@ -32,8 +32,7 @@ These rules hold for every change. A change that breaks one is wrong, even if it
 
 | path | holds |
 | --- | --- |
-| `src/data/site.ts` | name, biography, contact URLs |
-| `src/data/work.ts` | the ordered work history |
+| `src/data/site.ts` | name, biography, portrait path, contact URLs |
 | `src/data/projects.ts` | the ordered project list |
 | `src/layouts/Page.astro` | document head, body shell, slots |
 | `src/pages/index.astro` | the only content page |
@@ -46,15 +45,17 @@ These rules hold for every change. A change that breaks one is wrong, even if it
 
 1. Read the task and find the affected file in the file map.
 2. Change the smallest number of files that completes the task.
-3. Run `npm run check`.
-4. Repair every finding. Run the check again.
-5. Report the files you changed and the check result.
+3. Update `SPEC.md`, and update `AGENTS.md`, when a decision changes them.
+4. Update `ROADMAP.md` when a change adds a phase.
+5. Update `PRODUCT.md` when a change alters product facts.
+6. Run `npm run check`.
+7. Repair every finding. Run the check again.
+8. Report the files you changed and the check result.
 
 ## Content rules
 
 - Write the copy in English.
 - Keep the biography at three sentences or fewer.
-- Keep one job note to one line.
 - Use a plain verb where a noun phrase would do. Write "build the page", not "perform a build of the page".
 - Do not use a semicolon. Write two sentences.
 - Do not add a marketing adjective. State the measurement instead.

@@ -68,3 +68,14 @@ These items stay out of scope until the first deploy passes.
 - Replace the placeholder biography and jobs with real data.
 - Add an Open Graph image, if the page needs a preview card.
 - Add a second page, if the site gains articles.
+
+## Phase 7 — Redesign
+
+- [x] Change the type to the system monospace stack and raise the scale.
+- [x] Set the background to `#111111` and adjust the rule color.
+- [x] Add the portrait row and remove the Work section.
+- [x] Update `SPEC.md`, `AGENTS.md`, and `PRODUCT.md`.
+- [x] Resize the project summaries below the project name.
+- [x] Run `npm run check` and view the page at 375px, 768px, and 1440px.
+
+Check: the page shows the portrait row and no Work list. `npm run check` exits 0.
