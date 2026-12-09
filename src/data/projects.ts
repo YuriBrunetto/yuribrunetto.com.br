@@ -6,18 +6,18 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    name: 'goddit',
-    summary: 'Reddit in the terminal, written in Go.',
-    href: 'https://github.com/YuriBrunetto/goddit',
+    name: 'hacker-news-rsr',
+    summary: 'Hacker News clone built with React Server Components and Next.js.',
+    href: 'https://github.com/YuriBrunetto/hacker-news-rsr',
   },
   {
-    name: 'go-repositories',
-    summary: 'CLI that lists repositories for a GitHub user.',
-    href: 'https://github.com/YuriBrunetto/go-repositories',
+    name: 'plantinha',
+    summary: 'Plant care app built with Next.js, tRPC, Prisma, and Clerk.',
+    href: 'https://github.com/YuriBrunetto/plantinha',
   },
   {
-    name: 'gobank',
-    summary: 'API service for a dummy bank, written in Go.',
-    href: 'https://github.com/YuriBrunetto/gobank',
+    name: 'plantinha-files',
+    summary: 'Back-end service that stores the Plantinha files.',
+    href: 'https://github.com/YuriBrunetto/plantinha-files',
   },
 ];
