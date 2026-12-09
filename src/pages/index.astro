@@ -1,16 +1,22 @@
 ---
 import Page from '../layouts/Page.astro';
 import { site } from '../data/site';
-import { work } from '../data/work';
 import { projects } from '../data/projects';
 
 const title = `${site.name} — ${site.role}`;
 ---
 
 <Page title={title} description={site.bio}>
-  <h1>{site.name}</h1>
-  <p>{site.bio}</p>
-  <p class="meta">{site.location}</p>
+  <header class="intro">
+    <div class="portrait">
+      {site.portrait && <img src={site.portrait} alt="" width="192" height="192" />}
+    </div>
+    <div class="intro-text">
+      <h1>{site.name}</h1>
+      <p class="bio">{site.bio}</p>
+      <p class="meta">{site.location}</p>
+    </div>
+  </header>
 
   <h2 id="projects">Projects</h2>
   <ol class="projects" aria-labelledby="projects">
@@ -19,37 +25,8 @@ const title = `${site.name} — ${site.role}`;
         <li>
           <a href={project.href} target="_blank" rel="noopener noreferrer">
             {project.name}
-          </a>{' '}
-          <span class="muted">{project.summary}</span>
-        </li>
-      ))
-    }
-  </ol>
-
-  <h2 id="work">Work</h2>
-  <ol class="work" aria-labelledby="work">
-    {
-      work.map((job) => (
-        <li>
-          <div class="entry">
-            <p class="period">
-              {job.end === 'now' ? (
-                <>
-                  <time datetime={job.start}>{job.start}</time>–now
-                </>
-              ) : (
-                <>
-                  <time datetime={job.start}>{job.start}</time>–<time datetime={job.end}>{job.end}</time>
-                </>
-              )}
-            </p>
-            <div class="job">
-              <p class="job-line">
-                {job.role} <span class="muted">at {job.company}</span>
-              </p>
-              {job.note && <p class="note">{job.note}</p>}
-            </div>
-          </div>
+          </a>
+          <span class="summary">{project.summary}</span>
         </li>
       ))
     }

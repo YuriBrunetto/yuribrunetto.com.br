@@ -3,17 +3,18 @@
 :root {
   color-scheme: dark;
 
-  --bg: #212121;
+  --bg: #111111;
   --fg: #ededed;
   --fg-strong: #ffffff;
   --muted: #9e9e9e;
-  --rule: #383838;
+  --rule: #2f2f2f;
   --link: #8ab4f8;
   --visited: #c58af9;
   --focus: #ffffff;
 
-  --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
-  --measure: 34rem;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --measure: 38rem;
+  --portrait: 96px;
 }
 
 /* ---------- base ---------- */
@@ -29,41 +30,75 @@ html {
 }
 
 body {
-  max-width: calc(var(--measure) + 3rem);
+  max-width: calc(var(--measure) + var(--portrait) + 4.5rem);
   margin: 0 auto;
-  padding: 4rem 1.5rem 5rem;
+  padding: 4.5rem 1.5rem 5rem;
   background: var(--bg);
   color: var(--fg);
-  font: 400 14px/1.5 var(--serif);
+  font: 400 17px/1.55 var(--mono);
   letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 h1 {
-  margin: 0 0 6px;
-  font-size: 18px;
+  margin: 0 0 0.75rem;
+  font-size: 30px;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   color: var(--fg-strong);
 }
 
 h2 {
-  margin: 40px 0 12px;
-  font-size: 14px;
+  margin: 3.5rem 0 1rem;
+  font-size: 13px;
   font-weight: 700;
-  color: var(--fg-strong);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 p {
   max-width: var(--measure);
-  margin: 0 0 12px;
+  margin: 0 0 0.75rem;
+}
+
+.bio {
+  font-size: 21px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
 }
 
 .meta {
-  margin-top: -6px;
-  font-size: 13px;
+  margin: 0;
+  font-size: 15px;
   color: var(--muted);
+}
+
+/* ---------- intro ---------- */
+
+.intro {
+  display: grid;
+  grid-template-columns: var(--portrait) 1fr;
+  column-gap: 1.5rem;
+  align-items: start;
+}
+
+.portrait {
+  width: var(--portrait);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #2b2b2b;
+  overflow: hidden;
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* ---------- links ---------- */
@@ -71,7 +106,7 @@ p {
 a {
   color: var(--link);
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
 }
 
 a:visited {
@@ -83,8 +118,9 @@ a:active {
 }
 
 a:focus-visible {
-  outline: 1px dotted var(--focus);
-  outline-offset: 2px;
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 1px;
 }
 
 ::selection {
@@ -101,78 +137,60 @@ a:focus-visible {
 }
 
 .projects li {
-  padding: 10px 0;
+  padding: 1rem 0;
   border-top: 1px solid var(--rule);
 }
 
-/* ---------- work list ---------- */
-
-.work {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.projects a {
+  display: inline-block;
 }
 
-.work li {
-  padding: 10px 0;
-  border-top: 1px solid var(--rule);
-}
-
-.entry {
-  display: grid;
-  grid-template-columns: 6.5rem 1fr;
-  column-gap: 16px;
-  align-items: baseline;
-}
-
-.period {
-  margin: 0;
-  font-size: 13px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.job {
-  margin: 0;
-}
-
-.muted {
-  color: var(--muted);
-}
-
-.note {
-  margin: 2px 0 0;
-  font-size: 13px;
+.summary {
+  display: block;
+  margin-top: 0.25rem;
+  max-width: var(--measure);
+  font-size: 15px;
   color: var(--muted);
 }
 
 /* ---------- footer ---------- */
 
 .closing {
-  margin-top: 32px;
+  margin-top: 2.5rem;
 }
 
 footer {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 24px;
-  margin-top: 32px;
-  padding-top: 2px;
+  gap: 0 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 0.125rem;
   border-top: 1px solid var(--rule);
 }
 
 footer a {
   display: inline-block;
-  padding-block: 12px;
+  padding-block: 0.75rem;
 }
 
 /* ---------- narrow ---------- */
 
 @media (max-width: 30rem) {
-  .entry {
+  body {
+    padding: 3rem 1.25rem 4rem;
+  }
+
+  .intro {
     grid-template-columns: 1fr;
-    row-gap: 2px;
+    row-gap: 1.25rem;
+  }
+
+  .portrait {
+    width: 72px;
+  }
+
+  .bio {
+    font-size: 19px;
   }
 }
 
@@ -184,16 +202,23 @@ footer a {
     padding: 0;
     background: #ffffff;
     color: #000000;
+    font-size: 12px;
     -webkit-font-smoothing: auto;
   }
 
   h1,
   h2,
   .meta,
-  .muted,
-  .period,
-  .note {
+  .summary {
     color: #000000;
+  }
+
+  .bio {
+    font-size: 14px;
+  }
+
+  .portrait {
+    background: #eeeeee;
   }
 
   a {
@@ -202,11 +227,9 @@ footer a {
 
   a[href^="http"]::after {
     content: " (" attr(href) ")";
-    font-size: 12px;
+    font-size: 11px;
   }
 
-  .work li,
-  .work li:last-child,
   .projects li,
   footer {
     border-color: #cccccc;
