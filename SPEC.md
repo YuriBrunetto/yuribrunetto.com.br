@@ -174,7 +174,9 @@ Rules:
 
 ## 11. Verification
 
-`npm run check` runs `astro check` and `scripts/check-size.mjs`.
+`npm run check` runs `npm test`, `astro check`, and `scripts/check-size.mjs`.
+`npm test` uses Node's built-in test runner and temporary fixtures to test the script rules.
+The tests accept the approved Vercel scripts and reject extra scripts, missing analytics, and scripts from another host.
 The script fails the run when any of these conditions is true:
 
 1. `dist/` holds a `.js` file.

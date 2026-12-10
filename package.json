@@ -10,7 +10,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check && node scripts/check-size.mjs"
+    "test": "node --test scripts/check-size.test.mjs",
+    "check": "npm test && astro check && node scripts/check-size.mjs"
   },
   "dependencies": {
     "astro": "^7.4.14"
