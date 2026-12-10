@@ -20,7 +20,7 @@ The page holds these decisions:
 - native underline on links
 
 The palette is dark. The page is dark at all times, with no toggle.
-The background is `#111111`.
+The background is `#000`.
 
 ## 3. Routes
 
@@ -107,7 +107,7 @@ A project page shows no meta line and no links when the matching fields are empt
 
 Define these tokens on `:root`:
 
-- `--bg: #111111`
+- `--bg: #000`
 - `--fg: #ededed`
 - `--fg-strong: #ffffff`
 - `--muted: #9e9e9e`
@@ -143,14 +143,14 @@ The CV link, the GitHub link, the LinkedIn link, the repository link, and the li
 
 ## 9. Accessibility floor
 
-Measure each pair against the `#111111` background:
+Measure each pair against the `#000` background:
 
 | pair | ratio | AA normal text |
 | --- | --- | --- |
-| `--fg` | 16.1:1 | pass |
-| `--muted` | 7.1:1 | pass |
-| `--link` | 9.0:1 | pass |
-| `--visited` | 7.5:1 | pass |
+| `--fg` | 17.9:1 | pass |
+| `--muted` | 7.8:1 | pass |
+| `--link` | 10.0:1 | pass |
+| `--visited` | 8.4:1 | pass |
 
 Rules:
 
