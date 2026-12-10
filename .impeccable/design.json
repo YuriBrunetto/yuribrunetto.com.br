@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T19:23:42.175Z",
+  "title": "Design System: Yuri Brunetto",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(37% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Warm charcoal",
+        "canonical": "#131211",
+        "tonalRamp": [
+          "oklch(15% 0.0011 68)",
+          "oklch(26% 0.0018 68)",
+          "oklch(37% 0.0023 68)",
+          "oklch(49% 0.0026 68)",
+          "oklch(61% 0.0026 68)",
+          "oklch(73% 0.0023 68)",
+          "oklch(84% 0.0018 68)",
+          "oklch(95% 0.0009 68)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Soft white",
+        "canonical": "#ededed",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(37% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Warm gray",
+        "canonical": "#aaa7a4",
+        "tonalRamp": [
+          "oklch(15% 0.0023 68)",
+          "oklch(26% 0.0037 68)",
+          "oklch(37% 0.0049 68)",
+          "oklch(49% 0.0055 68)",
+          "oklch(61% 0.0055 68)",
+          "oklch(73% 0.0049 68)",
+          "oklch(84% 0.0037 68)",
+          "oklch(95% 0.0019 68)"
+        ]
+      },
+      "divider": {
+        "role": "neutral",
+        "displayName": "Charcoal gray",
+        "canonical": "#393633",
+        "tonalRamp": [
+          "oklch(15% 0.0028 68)",
+          "oklch(26% 0.0046 68)",
+          "oklch(37% 0.0059 68)",
+          "oklch(49% 0.0067 68)",
+          "oklch(61% 0.0067 68)",
+          "oklch(73% 0.0059 68)",
+          "oklch(84% 0.0046 68)",
+          "oklch(95% 0.0023 68)"
+        ]
+      },
+      "link": {
+        "role": "neutral",
+        "displayName": "Soft white",
+        "canonical": "#ededed",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(37% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "visited": {
+        "role": "neutral",
+        "displayName": "Light warm gray",
+        "canonical": "#c6c2be",
+        "tonalRamp": [
+          "oklch(15% 0.003 68)",
+          "oklch(26% 0.0049 68)",
+          "oklch(37% 0.0063 68)",
+          "oklch(49% 0.0071 68)",
+          "oklch(61% 0.0071 68)",
+          "oklch(73% 0.0063 68)",
+          "oklch(84% 0.0049 68)",
+          "oklch(95% 0.0025 68)"
+        ]
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(37% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page heading style at its maximum size."
+      },
+      "display-minimum": {
+        "displayName": "Display minimum",
+        "purpose": "Minimum size for the page heading."
+      },
+      "project-title": {
+        "displayName": "Project title",
+        "purpose": "Linked project name in the project index."
+      },
+      "role": {
+        "displayName": "Role",
+        "purpose": "Job title beneath the name on the home page."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs and project overviews."
+      },
+      "body-small": {
+        "displayName": "Small body",
+        "purpose": "Summaries, availability, and action links."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Navigation, metadata, and footer text."
+      }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "narrow-max",
+        "value": "48rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary contact link",
+      "kind": "button",
+      "refersTo": "primary-link",
+      "description": "The main email link on the home page.",
+      "html": "<a class=\"ds-primary-link\" href=\"mailto:brunettoyuri@gmail.com\">Write to me</a>",
+      "css": ".ds-primary-link, .ds-primary-link:visited, .ds-primary-link:active { display: inline-block; font: 400 16px/1.65 var(--sans, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif); padding: 10px 22px; border-radius: 999px; background: var(--fg-strong, #ffffff); color: var(--bg, #131211); text-decoration: underline; text-underline-offset: 4px; } .ds-primary-link:hover { text-decoration-thickness: 2px; } .ds-primary-link:focus-visible { outline: 2px solid var(--focus, #ffffff); outline-offset: 5px; }"
+    },
+    {
+      "name": "Secondary action link",
+      "kind": "custom",
+      "refersTo": "secondary-link",
+      "description": "The project index link beside the primary contact link.",
+      "html": "<a class=\"ds-secondary-link\" href=\"/projects\">Explore projects</a>",
+      "css": ".ds-secondary-link { display: inline-block; font: 400 16px/1.65 var(--sans, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif); padding-block: 10px; } .ds-secondary-link { color: var(--link, #ededed); text-decoration: underline; text-underline-offset: 4px; } .ds-secondary-link:visited { color: var(--visited, #c6c2be); } .ds-secondary-link:hover { text-decoration-thickness: 2px; } .ds-secondary-link:active { color: var(--fg-strong, #ffffff); } .ds-secondary-link:focus-visible { outline: 2px solid var(--focus, #ffffff); outline-offset: 5px; }"
+    },
+    {
+      "name": "Site navigation",
+      "kind": "nav",
+      "refersTo": "site-navigation",
+      "description": "The shared header links with Home marked as current.",
+      "html": "<header class=\"ds-header\"><nav class=\"ds-header-links\" aria-label=\"Main navigation\"><a href=\"/\" aria-current=\"page\">Home</a><a href=\"/projects\">Projects</a><a href=\"mailto:brunettoyuri@gmail.com\">Email</a></nav></header>",
+      "css": ".ds-header { padding: 24px 0; border-bottom: 1px solid var(--rule, #393633); } .ds-header-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; font: 400 14px/1.65 var(--sans, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif); } .ds-header-links a { padding: 8px 0; } .ds-header-links a { color: var(--link, #ededed); text-decoration: underline; text-underline-offset: 4px; } .ds-header-links a:visited { color: var(--visited, #c6c2be); } .ds-header-links a:hover { text-decoration-thickness: 2px; } .ds-header-links a:active { color: var(--fg-strong, #ffffff); } .ds-header-links a:focus-visible { outline: 2px solid var(--focus, #ffffff); outline-offset: 5px; } .ds-header-links a[aria-current=\"page\"], .ds-header-links a.ds-active-section { color: var(--fg-strong, #ffffff); text-decoration-thickness: 2px; } .ds-header-links a:last-child { margin-left: auto; }"
+    },
+    {
+      "name": "Portrait",
+      "kind": "custom",
+      "refersTo": "portrait",
+      "description": "The circular photograph beside the home page introduction.",
+      "html": "<div class=\"ds-portrait\"><img src=\"/portrait.jpg\" alt=\"\" width=\"576\" height=\"576\"></div>",
+      "css": ".ds-portrait { width: 224px; aspect-ratio: 1; border-radius: 50%; background: var(--rule, #393633); overflow: hidden; } .ds-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; } @media (max-width: 48rem) { .ds-portrait { width: 128px; } }"
+    },
+    {
+      "name": "Project entry",
+      "kind": "custom",
+      "refersTo": "project-entry",
+      "description": "The linked name, summary, and optional year in the project index.",
+      "html": "<ol class=\"ds-project-list\"><li class=\"ds-project-entry\"><a href=\"/projects/buildsquire\">BuildSquire</a><span class=\"ds-project-summary\">Always-on-top build-order overlay for Age of Empires II: Definitive Edition.</span><span class=\"ds-project-year\">2026</span></li></ol>",
+      "css": ".ds-project-list { margin: 0; padding: 0; list-style: none; font: 400 18px/1.65 var(--sans, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif); } .ds-project-entry { padding: 28px 0 40px; border-top: 1px solid var(--rule, #393633); } .ds-project-entry a { font-size: 26px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; } .ds-project-entry a { color: var(--link, #ededed); text-decoration: underline; text-underline-offset: 4px; } .ds-project-entry a:visited { color: var(--visited, #c6c2be); } .ds-project-entry a:hover { text-decoration-thickness: 2px; } .ds-project-entry a:active { color: var(--fg-strong, #ffffff); } .ds-project-entry a:focus-visible { outline: 2px solid var(--focus, #ffffff); outline-offset: 5px; } .ds-project-summary { display: block; margin-top: 16px; color: var(--muted, #aaa7a4); font-size: 16px; } .ds-project-year { display: block; margin-top: 24px; color: var(--muted, #aaa7a4); font-size: 14px; }"
+    },
+    {
+      "name": "Site footer",
+      "kind": "nav",
+      "refersTo": "site-footer",
+      "description": "The shared name and profile links at the end of each page.",
+      "html": "<footer class=\"ds-footer\"><span>&copy; 2026</span><nav class=\"ds-footer-links\" aria-label=\"Contact links\"><a href=\"https://github.com/yuribrunetto\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a><a href=\"https://www.linkedin.com/in/yuribrunetto/\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn</a><a href=\"/cv-yuri-brunetto.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">CV</a></nav></footer>",
+      "css": ".ds-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 24px 0 32px; border-top: 1px solid var(--rule, #393633); color: var(--muted, #aaa7a4); font: 400 14px/1.65 var(--sans, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif); } .ds-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; } .ds-footer-links a { padding: 8px 0; } .ds-footer-links a { color: var(--link, #ededed); text-decoration: underline; text-underline-offset: 4px; } .ds-footer-links a:visited { color: var(--visited, #c6c2be); } .ds-footer-links a:hover { text-decoration-thickness: 2px; } .ds-footer-links a:active { color: var(--fg-strong, #ffffff); } .ds-footer-links a:focus-visible { outline: 2px solid var(--focus, #ffffff); outline-offset: 5px; } @media (max-width: 48rem) { .ds-footer { align-items: start; flex-direction: column; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A personal portfolio on warm charcoal",
+    "overview": "The portfolio takes its visual cues from Grok's product pages. Large headings, muted copy, and thin rules give the name and projects a clear reading order.\n\nThe portrait and biography lead the home page. A single white contact link stands out against the dark background.",
+    "keyCharacteristics": [
+      "Warm charcoal background and white headings.",
+      "One system sans-serif stack across the site.",
+      "A circular portrait and one pill-shaped contact link.",
+      "Underlined links and visible keyboard focus."
+    ],
+    "rules": [],
+    "dos": [
+      "Do use the system sans-serif stack.",
+      "Do keep links underlined and keyboard focus visible.",
+      "Do preserve the text reading order when the portrait moves above the text."
+    ],
+    "donts": [
+      "Don't load a webfont or add a screen theme toggle.",
+      "Don't add shadows, gradients, or animations."
+    ]
+  }
+}

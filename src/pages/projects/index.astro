@@ -16,12 +16,10 @@ const description = `Projects built by ${site.name}.`;
         <li>
           <a href={`/projects/${project.slug}`}>{project.name}</a>
           <span class="summary">{project.summary}</span>
+          {project.year && <span class="meta project-year">{project.year}</span>}
         </li>
       ))
     }
   </ol>
 
-  <footer>
-    <a href="/">Home</a>
-  </footer>
 </Page>

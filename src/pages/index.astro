@@ -6,26 +6,20 @@ const title = `${site.name} — ${site.role}`;
 ---
 
 <Page title={title} description={site.bio}>
-  <header class="intro">
-    <div class="portrait">
-      {site.portrait && <img src={site.portrait} alt="" width="192" height="192" />}
-    </div>
+  <div class="intro">
     <div class="intro-text">
       <h1>{site.name}</h1>
+      <p class="role">{site.role}</p>
       <p class="bio">{site.bio}</p>
       <p class="meta">{site.location}</p>
+      <p class="closing">{site.availability}.</p>
+      <div class="actions">
+        <a class="primary" href={`mailto:${site.email}`}>Write to me</a>
+        <a href="/projects">Explore projects</a>
+      </div>
     </div>
-  </header>
-
-  <p class="closing">
-    {site.availability} — <a href={`mailto:${site.email}`}>write to me</a>.
-  </p>
-
-  <footer>
-    <a href={`mailto:${site.email}`}>Email</a>
-    <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-    <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    <a href={site.cv} target="_blank" rel="noopener noreferrer">CV</a>
-    <a href="/projects">Projects</a>
-  </footer>
+    <div class="portrait">
+      {site.portrait && <img src={site.portrait} alt="" width="576" height="576" />}
+    </div>
+  </div>
 </Page>

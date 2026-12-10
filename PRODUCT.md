@@ -28,17 +28,19 @@ The site is a small set of static routes. It deploys to Vercel. The owner edits 
 - Astro 7 with the static output. Vercel builds it.
 - Only Vercel Web Analytics can run client JavaScript. No webfont. No third-party host.
 - The site is dark at all times, with no theme toggle.
-- One portrait image at `public/portrait.jpg`, 576×576, shown as a 96px circle.
+- One portrait image at `public/portrait.jpg`, 576×576, shown as a circle beside the text on desktop and above the text on mobile.
 - The HTML budget is 14 KB for each page. The CSS budget is 4 KB.
 
 ## Brand Commitments
 
 The name "Yuri Brunetto" and the address `yuribrunetto.com.br` are fixed.
 The copy is English and plain. The page is for a person, not for a company.
+The visual direction follows Grok's dark product pages, with system sans-serif type and a portrait on the right.
 
 ## Evidence on Hand
 
 - The biography, the location line, and the availability line in `src/data/site.ts`.
+- Availability for software engineering and software architecture roles.
 - The portrait at `public/portrait.jpg`.
 - Four project entries with GitHub links in `src/data/projects.ts`. The BuildSquire entry uses the public repository facts.
 - The CV at `public/cv-yuri-brunetto.pdf`.

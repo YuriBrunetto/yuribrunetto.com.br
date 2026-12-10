@@ -24,24 +24,25 @@ if (project.live) links.push({ label: 'Live site', href: project.live });
 ---
 
 <Page title={title} description={project.summary}>
-  <h1>{project.name}</h1>
-  {meta && <p class="meta detail-meta">{meta}</p>}
-  <p>{project.paragraph}</p>
+  <article class="project-detail">
+    <h1>{project.name}</h1>
+    {meta && <p class="meta detail-meta">{meta}</p>}
+    <p>{project.paragraph}</p>
 
-  {
-    links.length > 0 && (
-      <p class="links">
-        {links.map((link) => (
-          <a href={link.href} target="_blank" rel="noopener noreferrer">
-            {link.label}
-          </a>
-        ))}
-      </p>
-    )
-  }
+    {
+      links.length > 0 && (
+        <p class="links">
+          {links.map((link) => (
+            <a href={link.href} target="_blank" rel="noopener noreferrer">
+              {link.label}
+            </a>
+          ))}
+        </p>
+      )
+    }
 
-  <footer>
-    <a href="/projects">All projects</a>
-    <a href="/">Home</a>
-  </footer>
+    <div class="back-link">
+      <a href="/projects">All projects</a>
+    </div>
+  </article>
 </Page>

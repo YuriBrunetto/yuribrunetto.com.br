@@ -9,18 +9,12 @@ The site deploys to Vercel.
 
 ## 2. Design intent
 
-The typography is a technical monospace.
-The reference is a terminal session and a printed CV.
-The page holds these decisions:
-
-- one monospace family at 16px with a relaxed leading
-- one hairline color for rules
-- one round portrait beside the name and the biography
-- no border radius except the portrait, no shadow, no gradient, no animation
-- native underline on links
-
-The palette is dark. The page is dark at all times, with no toggle.
-The background is `#000`.
+The site uses a system sans-serif font and a warm charcoal background.
+The visual reference is Grok's product pages: large headings, muted copy, generous spacing, and thin rules.
+The home page places text on the left and a round portrait on the right on desktop.
+On narrow screens, the portrait appears above the text and actions.
+Links remain underlined. Primary contact links can use a rounded white container.
+The page has no shadow, gradient, animation, or theme toggle.
 
 ## 3. Routes
 
@@ -39,36 +33,23 @@ The canonical URL holds no trailing slash.
 
 ## 4. Page content
 
-The `/` page shows these items in this order:
+Every page has a header with Home, Projects, and Email links, followed by one main landmark.
+The footer shows © 2026 and holds GitHub, LinkedIn, and CV links. The CV opens in a new tab.
 
-1. One `header` element with the class `intro`. It holds the portrait and the text column.
-2. The portrait, as the first child of the header. It is a round block of 96px. It holds the `img` element when `site.portrait` has a path, and a plain color block when it does not.
-3. The name, as an `h1`.
-4. The biography, as one `p` with the class `bio`. It has three sentences or fewer.
-5. The location line, as one `p` with the class `meta`.
-6. The availability line, as one `p` with the class `closing`. It holds one sentence and one `mailto` link.
-7. Five contact links, inside `footer`: Email, GitHub, LinkedIn, CV, and Projects.
+The home page groups the name, role, biography, location, availability, and actions in the left column.
+The biography has three sentences or fewer. Email and Projects actions follow the text.
+The portrait occupies the right column. It has an empty alt attribute and keeps its circular shape.
+On narrow screens, the portrait appears above the text and actions in one column.
+The home page has no work history or project list.
 
-The page has no header navigation. The footer holds the links.
-The CV link points to `/cv-yuri-brunetto.pdf` and opens in a new tab.
+The project index has one heading and an ordered project list.
+Each entry holds the linked name, summary, and year when present.
+Entries use two columns on desktop and one column on narrow screens.
 
-The `/projects` page shows these items in this order:
+Project details show the name, optional year and stack, overview, and optional Repository and Live site links.
+They also provide an All projects link. Empty optional fields produce no empty blocks.
 
-1. The heading `Projects`, as an `h1`.
-2. The project list, as an `ol` with the class `projects`. Each item holds a project name as a link to `/projects/<slug>`, and a one-line summary on the next line.
-3. One `Home` link, inside `footer`.
-
-The `/projects/<slug>` page shows these items in this order:
-
-1. The project name, as an `h1`.
-2. One `p` with the class `meta`. It holds the year and the stack, when the data has them.
-3. One `p` with the project overview.
-4. One `p` with the class `links`. It holds the `Repository` link and the `Live site` link, when the data has them.
-5. The `All projects` link and the `Home` link, inside `footer`.
-
-The `/404` page shows one `h1`, one sentence, and the `Home` and `Projects` links inside `footer`.
-
-The home page has no work history.
+The error page shows one heading, one explanation, and Home and Projects links.
 
 ## 5. Data model
 
@@ -77,7 +58,7 @@ The home page has no work history.
 | field | type | meaning |
 | --- | --- | --- |
 | `name` | `string` | the full name |
-| `role` | `string` | one line for the title tag |
+| `role` | `string` | the role shown on the home page and in its title tag |
 | `bio` | `string` | the biography, plain text |
 | `location` | `string` | where the person works from, one line |
 | `availability` | `string` | the role the person is open to, one line |
@@ -107,31 +88,26 @@ A project page shows no meta line and no links when the matching fields are empt
 
 Define these tokens on `:root`:
 
-- `--bg: #000`
+- `--bg: #131211`
 - `--fg: #ededed`
 - `--fg-strong: #ffffff`
-- `--muted: #9e9e9e`
-- `--rule: #2f2f2f`
-- `--link: #8ab4f8`
-- `--visited: #c58af9`
+- `--muted: #aaa7a4`
+- `--rule: #393633`
+- `--link: #ededed`
+- `--visited: #c6c2be`
 - `--focus: #ffffff`
 
 The stylesheet inlines into the document head at build time.
 
-## 7. Typography
+## 7. Typography and layout
 
-| element | size | weight | other |
-| --- | --- | --- | --- |
-| body | 16px | 400 | line-height 1.55, letter-spacing 0 |
-| `h1` | 24px | 700 | line-height 1.2, letter-spacing −0.01em, margin-bottom 12px |
-| bio | 16px | 400 | line-height 1.55, letter-spacing 0 |
-| project name on the index | 16px | 700 | — |
-| meta and summaries | 13px | 400 | color `--muted` |
-| portrait | 96px | — | round, 72px below 30rem |
-| measure | — | — | `max-width: 38rem` |
-
-The font stack is `ui-monospace, "SF Mono", Menlo, Consolas, monospace`.
-The build loads no webfont.
+Use `-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`. Load no webfont.
+Body text is 18px with a line-height of 1.65. Metadata is 14px.
+Headings scale from 40px to 68px with a line-height of 1.05 and tracking of -0.035em.
+The shell is at most 1120px wide, excluding outer padding.
+Biography text has a maximum width of 62 characters.
+The desktop portrait is 224px wide. The mobile portrait is 128px wide.
+At or below 48rem, the opening and project list use one column.
 
 ## 8. Interaction
 
@@ -145,14 +121,9 @@ The CV link, the GitHub link, the LinkedIn link, the repository link, and the li
 
 ## 9. Accessibility floor
 
-Measure each pair against the `#000` background:
-
-| pair | ratio | AA normal text |
-| --- | --- | --- |
-| `--fg` | 17.9:1 | pass |
-| `--muted` | 7.8:1 | pass |
-| `--link` | 10.0:1 | pass |
-| `--visited` | 8.4:1 | pass |
+Measure body text, muted text, and every link state against the actual background.
+Normal text must reach 4.5:1 contrast. Large text must reach 3:1.
+Primary links use dark text on a white background.
 
 Rules:
 
@@ -160,7 +131,7 @@ Rules:
 - Keep the document language as `en`.
 - Keep a visible focus ring. Do not remove the outline.
 - Give every link text that makes sense without context.
-- Give the portrait an empty `alt` attribute. The name already sits beside it.
+- Give the portrait an empty `alt` attribute. The name already appears in the introduction.
 
 ## 10. Non-goals
 

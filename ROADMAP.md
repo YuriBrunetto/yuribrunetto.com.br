@@ -91,3 +91,19 @@ Check: the page shows the portrait row and no Work list. `npm run check` exits 0
 - [x] Run `npm run check` and view each page at 375px, 768px, and 1440px.
 
 Check: the home page has no project list, each project page renders, and `npm run check` exits 0.
+
+## Phase 9 — Grok-inspired design
+
+- [x] Apply the warm charcoal palette, large headings, and system sans-serif type.
+- [x] Place the text and actions before the portrait in the home page reading order.
+- [x] Add shared navigation and update the project and error page layouts.
+- [x] Update `SPEC.md`, `AGENTS.md`, and `PRODUCT.md`.
+- [x] Record the design tokens and components in `DESIGN.md` and `.impeccable/design.json`.
+- [x] Run the build and repository checks.
+- [x] Inspect production screenshots for all seven pages.
+- [x] Check all seven pages at 375px, 768px, 1280px, and 1440px.
+- [x] Check keyboard focus and navigation.
+- [x] Check reflow at the equivalent of 200% zoom.
+- [x] Complete the independent visual review.
+
+The phase ends when `npm run check` exits with code 0 and the visual review passes.

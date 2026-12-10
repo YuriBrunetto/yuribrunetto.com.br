@@ -21,7 +21,7 @@ Do not report a change until the command exits with code 0.
 These rules hold for every change. A change that breaks one is wrong, even if it looks better.
 
 1. Allow only the Vercel Web Analytics bootstrap and its same-origin script. `dist/` holds no `.js` file.
-2. Load no webfont. Use the system monospace stack.
+2. Load no webfont. Use the system sans-serif stack.
 3. Make no third-party request. The page contacts no other host.
 4. Keep the page dark. Do not add a theme toggle or a light theme.
 5. Keep the site to the home page, the projects index, the project pages, and the error page. Do not add a page without a change to `SPEC.md`.
