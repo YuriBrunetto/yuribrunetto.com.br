@@ -4,7 +4,7 @@
 
 This repository holds the personal portfolio of Yuri Brunetto.
 The site is a small set of static pages.
-The site uses Astro 7 and it ships no client JavaScript.
+The site uses Astro 7. Vercel Web Analytics is the only client JavaScript.
 The site deploys to Vercel.
 
 ## 2. Design intent
@@ -135,7 +135,9 @@ The build loads no webfont.
 
 ## 8. Interaction
 
-The page has no client JavaScript.
+Production builds include the Vercel Web Analytics bootstrap and the deferred script at `/_vercel/insights/script.js` on every page.
+Development pages include no analytics script.
+The script and analytics requests use the site origin. No npm dependency is required.
 The page has no transition, no animation, and no hover color change.
 A link stays underlined in all states.
 A focus ring is always visible and it uses the `--focus` color.
@@ -165,7 +167,7 @@ Rules:
 - No light theme.
 - No theme toggle.
 - No image except the one portrait.
-- No analytics, tracker, or cookie.
+- No tracker except Vercel Web Analytics. No cookie.
 - No comment system.
 - No content management system.
 - No client-side framework or island.
@@ -179,6 +181,7 @@ The script fails the run when any of these conditions is true:
 2. The built HTML file is larger than 14 KB.
 3. The output holds a `<link rel="stylesheet">` element.
 4. The HTML links to a host other than the site, GitHub, or LinkedIn.
+5. A page has a script other than the Vercel Web Analytics bootstrap and loader, or either script is missing.
 
 ## 12. Deploy
 
@@ -192,3 +195,8 @@ Vercel settings:
 Add `yuribrunetto.com.br` as the custom domain.
 Point the DNS record at Vercel before the first deploy.
 `vercel.json` sets `trailingSlash` to `false`. A route URL carries no trailing slash.
+
+Enable Web Analytics in the Vercel project dashboard before deployment.
+Deploy the change after you enable Web Analytics. Vercel then serves the analytics routes.
+Check for page views in the dashboard after a visit to the deployed site.
+See the [Vercel Web Analytics guide](https://vercel.com/docs/analytics/quickstart).

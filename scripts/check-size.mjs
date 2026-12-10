@@ -41,12 +41,12 @@ function kb(bytes) {
   return `${(bytes / 1024).toFixed(2)} KB`;
 }
 
-/* 1. No client JavaScript. */
+/* 1. No bundled JavaScript. */
 const scripts = files.filter((file) => /\.(js|mjs|cjs)$/.test(file));
 if (scripts.length > 0) {
   fail(`Client JavaScript found: ${scripts.map((f) => f.replace(DIST, '')).join(', ')}`);
 } else {
-  report.push('js: none');
+  report.push('js files: none');
 }
 
 /* 2. Budgets. */
@@ -72,12 +72,23 @@ report.push(`css files: ${kb(cssBytes)}`);
 
 /* 3. Stylesheets are inlined. */
 const htmlFiles = files.filter((file) => file.endsWith('.html'));
+const analyticsBootstrap = 'window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };';
+const analyticsLoader = '<script defer src="/_vercel/insights/script.js"></script>';
 for (const file of htmlFiles) {
   const html = readFileSync(file, 'utf8');
+  const tags = [...html.matchAll(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi)].map(([tag]) => tag);
+  const bootstrapCount = tags.filter((tag) =>
+    tag.replace(/^<script>/, '').replace(/<\/script>$/, '').trim() === analyticsBootstrap
+  ).length;
+  const loaderCount = tags.filter((tag) => tag === analyticsLoader).length;
+  if (tags.length !== 2 || bootstrapCount !== 1 || loaderCount !== 1) {
+    fail(`${file.replace(DIST, '')} must contain only the analytics bootstrap and loader`);
+  }
   if (/<link[^>]+rel=["']stylesheet["']/i.test(html)) {
     fail(`${file.replace(DIST, '')} links a stylesheet instead of inlining it`);
   }
 }
+report.push('scripts: Vercel Web Analytics only');
 
 /* 4. No third-party origin. */
 for (const file of htmlFiles) {
