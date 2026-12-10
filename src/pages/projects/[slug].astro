@@ -1,0 +1,47 @@
+---
+import Page from '../../layouts/Page.astro';
+import { projects, type Project } from '../../data/projects';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const title = `${project.name} — ${site.name}`;
+const meta = [project.year, project.stack].filter(Boolean).join(' · ');
+
+const links: { label: string; href: string }[] = [];
+if (project.repo) links.push({ label: 'Repository', href: project.repo });
+if (project.live) links.push({ label: 'Live site', href: project.live });
+---
+
+<Page title={title} description={project.summary}>
+  <h1>{project.name}</h1>
+  {meta && <p class="meta detail-meta">{meta}</p>}
+  <p>{project.paragraph}</p>
+
+  {
+    links.length > 0 && (
+      <p class="links">
+        {links.map((link) => (
+          <a href={link.href} target="_blank" rel="noopener noreferrer">
+            {link.label}
+          </a>
+        ))}
+      </p>
+    )
+  }
+
+  <footer>
+    <a href="/projects">All projects</a>
+    <a href="/">Home</a>
+  </footer>
+</Page>

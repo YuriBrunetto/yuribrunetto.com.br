@@ -35,7 +35,7 @@ body {
   padding: 4.5rem 1.5rem 5rem;
   background: var(--bg);
   color: var(--fg);
-  font: 400 17px/1.55 var(--mono);
+  font: 400 16px/1.55 var(--mono);
   letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -43,20 +43,11 @@ body {
 
 h1 {
   margin: 0 0 0.75rem;
-  font-size: 30px;
+  font-size: 24px;
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: var(--fg-strong);
-}
-
-h2 {
-  margin: 3.5rem 0 1rem;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
 }
 
 p {
@@ -65,16 +56,20 @@ p {
 }
 
 .bio {
-  font-size: 21px;
-  line-height: 1.45;
-  letter-spacing: -0.01em;
+  font-size: 16px;
+  line-height: 1.55;
+  letter-spacing: 0;
   text-wrap: pretty;
 }
 
 .meta {
   margin: 0;
-  font-size: 15px;
+  font-size: 13px;
   color: var(--muted);
+}
+
+.detail-meta {
+  margin: 0 0 1rem;
 }
 
 /* ---------- intro ---------- */
@@ -143,14 +138,23 @@ a:focus-visible {
 
 .projects a {
   display: inline-block;
+  font-size: 16px;
+  font-weight: 700;
 }
 
 .summary {
   display: block;
   margin-top: 0.25rem;
   max-width: var(--measure);
-  font-size: 15px;
+  font-size: 13px;
   color: var(--muted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 2rem;
 }
 
 /* ---------- footer ---------- */
@@ -189,8 +193,8 @@ footer a {
     width: 72px;
   }
 
-  .bio {
-    font-size: 19px;
+  footer {
+    gap: 0 0.75rem;
   }
 }
 
@@ -207,7 +211,6 @@ footer a {
   }
 
   h1,
-  h2,
   .meta,
   .summary {
     color: #000000;

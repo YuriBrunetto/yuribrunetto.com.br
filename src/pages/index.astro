@@ -1,7 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
 import { site } from '../data/site';
-import { projects } from '../data/projects';
 
 const title = `${site.name} — ${site.role}`;
 ---
@@ -18,20 +17,6 @@ const title = `${site.name} — ${site.role}`;
     </div>
   </header>
 
-  <h2 id="projects">Projects</h2>
-  <ol class="projects" aria-labelledby="projects">
-    {
-      projects.map((project) => (
-        <li>
-          <a href={project.href} target="_blank" rel="noopener noreferrer">
-            {project.name}
-          </a>
-          <span class="summary">{project.summary}</span>
-        </li>
-      ))
-    }
-  </ol>
-
   <p class="closing">
     {site.availability} — <a href={`mailto:${site.email}`}>write to me</a>.
   </p>
@@ -40,5 +25,7 @@ const title = `${site.name} — ${site.role}`;
     <a href={`mailto:${site.email}`}>Email</a>
     <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
     <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href={site.cv} target="_blank" rel="noopener noreferrer">CV</a>
+    <a href="/projects">Projects</a>
   </footer>
 </Page>
