@@ -20,16 +20,16 @@ A working engineer with a written history. The page shows the person, the biogra
 
 ## Operating Context
 
-The page is one static route. It deploys to Vercel. The owner edits the data files and the documents in the repository. The page carries no client JavaScript and no third-party request.
+The site is a small set of static routes. It deploys to Vercel. The owner edits the data files and the documents in the repository. The site carries no client JavaScript and no third-party request.
 
 ## Capabilities and Constraints
 
-- One route at `/`, plus a `/404` page.
+- Routes: `/`, `/projects`, `/projects/<slug>`, and `/404`.
 - Astro 7 with the static output. Vercel builds it.
 - No client JavaScript. No webfont. No third-party host.
-- The page is dark at all times, with no theme toggle.
+- The site is dark at all times, with no theme toggle.
 - One portrait image at `public/portrait.jpg`, 576×576, shown as a 96px circle.
-- The HTML budget is 14 KB. The CSS budget is 4 KB.
+- The HTML budget is 14 KB for each page. The CSS budget is 4 KB.
 
 ## Brand Commitments
 
@@ -40,14 +40,14 @@ The copy is English and plain. The page is for a person, not for a company.
 
 - The biography, the location line, and the availability line in `src/data/site.ts`.
 - The portrait at `public/portrait.jpg`.
-- Three project entries with GitHub links in `src/data/projects.ts`.
+- Four project entries with GitHub links in `src/data/projects.ts`. The BuildSquire entry uses the public repository facts.
 - The CV at `public/cv-yuri-brunetto.pdf`.
 - No testimonials, logos, or case studies. Future work must not invent them.
 
 ## Product Principles
 
 1. State the facts. Add no claim the work does not support.
-2. Keep one page and one reading path.
-3. Keep the page fast. Ship no script and no webfont.
+2. Keep the reading path short and clear.
+3. Keep the site fast. Ship no script and no webfont.
 4. Let the person lead. The portrait, the name, and the biography come first.
 5. Keep the contact one step away.

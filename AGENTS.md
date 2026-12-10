@@ -24,7 +24,7 @@ These rules hold for every change. A change that breaks one is wrong, even if it
 2. Load no webfont. Use the system monospace stack.
 3. Make no third-party request. The page contacts no other host.
 4. Keep the page dark. Do not add a theme toggle or a light theme.
-5. Keep the page one route. Do not add a page without a change to `SPEC.md`.
+5. Keep the site to the home page, the projects index, the project pages, and the error page. Do not add a page without a change to `SPEC.md`.
 6. Keep the HTML under 14 KB and the CSS under 4 KB.
 7. Keep every link underlined and give every focus state a visible ring.
 
@@ -35,10 +35,13 @@ These rules hold for every change. A change that breaks one is wrong, even if it
 | `src/data/site.ts` | name, biography, portrait path, contact URLs |
 | `src/data/projects.ts` | the ordered project list |
 | `src/layouts/Page.astro` | document head, body shell, slots |
-| `src/pages/index.astro` | the only content page |
+| `src/pages/index.astro` | the home page |
+| `src/pages/projects/index.astro` | the project index |
+| `src/pages/projects/[slug].astro` | one page for each project |
 | `src/pages/404.astro` | the error page |
 | `src/styles/global.css` | every style rule |
 | `scripts/check-size.mjs` | the build budget check |
+| `vercel.json` | Vercel routing for the route URLs |
 | `public/` | static files, copied as they are |
 
 ## Procedure

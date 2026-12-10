@@ -79,3 +79,15 @@ These items stay out of scope until the first deploy passes.
 - [x] Run `npm run check` and view the page at 375px, 768px, and 1440px.
 
 Check: the page shows the portrait row and no Work list. `npm run check` exits 0.
+
+## Phase 8 — Projects pages
+
+- [x] Remove the project list from the home page.
+- [x] Add `/projects` and one page for each project.
+- [x] Add the CV link to the footer.
+- [x] Rewrite the biography and set the location to Brazil.
+- [x] Set the body to 16px.
+- [x] Update `SPEC.md`, `AGENTS.md`, `PRODUCT.md`, and `vercel.json`.
+- [x] Run `npm run check` and view each page at 375px, 768px, and 1440px.
+
+Check: the home page has no project list, each project page renders, and `npm run check` exits 0.

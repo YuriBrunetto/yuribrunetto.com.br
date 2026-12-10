@@ -3,7 +3,7 @@
 ## 1. Overview
 
 This repository holds the personal portfolio of Yuri Brunetto.
-The site is one static page.
+The site is a small set of static pages.
 The site uses Astro 7 and it ships no client JavaScript.
 The site deploys to Vercel.
 
@@ -13,7 +13,7 @@ The typography is a technical monospace.
 The reference is a terminal session and a printed CV.
 The page holds these decisions:
 
-- one monospace family at 17px with a relaxed leading
+- one monospace family at 16px with a relaxed leading
 - one hairline color for rules
 - one round portrait beside the name and the biography
 - no border radius except the portrait, no shadow, no gradient, no animation
@@ -24,15 +24,18 @@ The background is `#111111`.
 
 ## 3. Routes
 
-The build produces three routes:
+The build produces these routes:
 
-- `/` holds the only content.
+- `/` holds the home page.
+- `/projects` holds the project index.
+- `/projects/<slug>` holds one page for each project.
 - `/404` holds the error page.
 - `/robots.txt` comes from `public/`.
 - `/favicon.svg` comes from `public/`.
 
-There is no sitemap, because one page does not need a sitemap.
+There is no sitemap.
 There is no feed, because the site has no articles.
+The canonical URL holds no trailing slash.
 
 ## 4. Page content
 
@@ -43,13 +46,29 @@ The `/` page shows these items in this order:
 3. The name, as an `h1`.
 4. The biography, as one `p` with the class `bio`. It has three sentences or fewer.
 5. The location line, as one `p` with the class `meta`.
-6. The heading `Projects`, as an `h2`.
-7. The project list, as an `ol`. Each item holds a project name as a link, and a one-line summary on the next line.
-8. The availability line, as one `p` with the class `closing`. It holds one sentence and one `mailto` link.
-9. Three contact links, inside `footer`.
+6. The availability line, as one `p` with the class `closing`. It holds one sentence and one `mailto` link.
+7. Five contact links, inside `footer`: Email, GitHub, LinkedIn, CV, and Projects.
 
-The page has no navigation. One page needs no navigation.
-The page has no work history.
+The page has no header navigation. The footer holds the links.
+The CV link points to `/cv-yuri-brunetto.pdf` and opens in a new tab.
+
+The `/projects` page shows these items in this order:
+
+1. The heading `Projects`, as an `h1`.
+2. The project list, as an `ol` with the class `projects`. Each item holds a project name as a link to `/projects/<slug>`, and a one-line summary on the next line.
+3. One `Home` link, inside `footer`.
+
+The `/projects/<slug>` page shows these items in this order:
+
+1. The project name, as an `h1`.
+2. One `p` with the class `meta`. It holds the year and the stack, when the data has them.
+3. One `p` with the project overview.
+4. One `p` with the class `links`. It holds the `Repository` link and the `Live site` link, when the data has them.
+5. The `All projects` link and the `Home` link, inside `footer`.
+
+The `/404` page shows one `h1`, one sentence, and the `Home` and `Projects` links inside `footer`.
+
+The home page has no work history.
 
 ## 5. Data model
 
@@ -66,16 +85,23 @@ The page has no work history.
 | `email` | `string` | address for the `mailto` link |
 | `github` | `string` | absolute profile URL |
 | `linkedin` | `string` | absolute profile URL |
+| `cv` | `string` | path from the site root to the CV file |
 
 `src/data/projects.ts` exports the array `projects`. Each entry has these fields:
 
 | field | type | meaning |
 | --- | --- | --- |
+| `slug` | `string` | URL segment for the project page |
 | `name` | `string` | project name, also the link text |
-| `summary` | `string` | one line, plain text |
-| `href` | `string` | absolute URL, on GitHub |
+| `summary` | `string` | one line for the project index, plain text |
+| `paragraph` | `string` | the overview on the project page, plain text |
+| `year` | `string` | year of the work, or an empty string |
+| `stack` | `string` | comma-separated stack, or an empty string |
+| `repo` | `string` | absolute URL of the repository, or an empty string |
+| `live` | `string` | absolute URL of the live site, or an empty string |
 
-The page shows the array in the written order.
+The pages show the array in the written order.
+A project page shows no meta line and no links when the matching fields are empty.
 
 ## 6. Design tokens
 
@@ -96,11 +122,11 @@ The stylesheet inlines into the document head at build time.
 
 | element | size | weight | other |
 | --- | --- | --- | --- |
-| body | 17px | 400 | line-height 1.55, letter-spacing 0 |
-| `h1` | 30px | 700 | line-height 1.15, letter-spacing −0.02em, margin-bottom 12px |
-| `h2` | 13px | 700 | uppercase, letter-spacing 0.08em, color `--muted`, margin-top 56px |
-| bio | 21px | 400 | line-height 1.45, letter-spacing −0.01em |
-| meta and summaries | 15px | 400 | color `--muted` |
+| body | 16px | 400 | line-height 1.55, letter-spacing 0 |
+| `h1` | 24px | 700 | line-height 1.2, letter-spacing −0.01em, margin-bottom 12px |
+| bio | 16px | 400 | line-height 1.55, letter-spacing 0 |
+| project name on the index | 16px | 700 | — |
+| meta and summaries | 13px | 400 | color `--muted` |
 | portrait | 96px | — | round, 72px below 30rem |
 | measure | — | — | `max-width: 38rem` |
 
@@ -113,6 +139,7 @@ The page has no client JavaScript.
 The page has no transition, no animation, and no hover color change.
 A link stays underlined in all states.
 A focus ring is always visible and it uses the `--focus` color.
+The CV link, the GitHub link, the LinkedIn link, the repository link, and the live-site link open in a new tab.
 
 ## 9. Accessibility floor
 
@@ -164,3 +191,4 @@ Vercel settings:
 
 Add `yuribrunetto.com.br` as the custom domain.
 Point the DNS record at Vercel before the first deploy.
+`vercel.json` sets `trailingSlash` to `false`. A route URL carries no trailing slash.
