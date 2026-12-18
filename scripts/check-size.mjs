@@ -93,7 +93,8 @@ report.push('scripts: Vercel Web Analytics only');
 /* 4. No third-party origin. */
 for (const file of htmlFiles) {
   const html = readFileSync(file, 'utf8');
-  const urls = html.match(/https?:\/\/[^\s"'<>)]+/g) ?? [];
+  const markup = html.replaceAll('<a href="https://mycroft-gules-nu.vercel.app/"', '<a');
+  const urls = markup.match(/https?:\/\/[^\s"'<>)]+/g) ?? [];
   for (const url of urls) {
     const host = new URL(url).hostname;
     if (!ALLOWED_HOSTS.has(host)) {

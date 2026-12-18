@@ -10,10 +10,9 @@ The site deploys to Vercel.
 ## 2. Design intent
 
 The site uses a system sans-serif font and a warm charcoal background.
-The visual reference is Grok's product pages: large headings, muted copy, generous spacing, and thin rules.
-The home page places text on the left and a round portrait on the right on desktop.
-On narrow screens, the portrait appears above the text and actions.
-Links remain underlined. Primary contact links can use a rounded white container.
+The home page draws on Frank Chimero's personal site. The biography is the main text.
+The circular portrait sits to the left of the name and role at each screen size.
+Home and project page actions use underlined text links on the page background.
 The page has no shadow, gradient, animation, or theme toggle.
 
 ## 3. Routes
@@ -36,18 +35,19 @@ The canonical URL holds no trailing slash.
 Every page has a header with Home, Projects, and Email links, followed by one main landmark.
 The footer shows © 2026 and holds GitHub, LinkedIn, and CV links. The CV opens in a new tab.
 
-The home page groups the name, role, biography, location, availability, and actions in the left column.
-The biography has three sentences or fewer. Email and Projects actions follow the text.
-The portrait occupies the right column. It has an empty alt attribute and keeps its circular shape.
-On narrow screens, the portrait appears above the text and actions in one column.
+The home page begins with the portrait, name, and role. The biography follows this group.
+The biography has three sentences or fewer. Location and availability form one group below it.
+The Write to me and Explore projects links follow that group.
+The portrait has an empty alt attribute and keeps its circular shape.
 The home page has no work history or project list.
 
-The project index has one heading and an ordered project list.
-Each entry holds the linked name, summary, and year when present.
-Entries use two columns on desktop and one column on narrow screens.
+The project index has one heading and an ordered list in a single column.
+A thin rule marks the top of each entry.
+The linked name sits at the left. The year, when present, sits at the right.
+The summary appears below the name.
 
-Project details show the name, optional year and stack, overview, and optional Repository and Live site links.
-They also provide an All projects link. Empty optional fields produce no empty blocks.
+Each project page shows the name and overview. The year and stack appear below the name when present.
+The links below the overview include All projects and any available Repository or Live site links.
 
 The error page shows one heading, one explanation, and Home and Projects links.
 
@@ -82,7 +82,11 @@ The error page shows one heading, one explanation, and Home and Projects links.
 | `live` | `string` | absolute URL of the live site, or an empty string |
 
 The pages show the array in the written order.
-A project page shows no meta line and no links when the matching fields are empty.
+Mycroft appears first in the list of five projects.
+Its repository is private. Its Live site link points to `https://mycroft-gules-nu.vercel.app/`.
+The other four entries link to their GitHub repositories.
+Omit the metadata line when the year and stack are empty.
+Omit each external link when its field is empty.
 
 ## 6. Design tokens
 
@@ -102,12 +106,32 @@ The stylesheet inlines into the document head at build time.
 ## 7. Typography and layout
 
 Use `-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`. Load no webfont.
-Body text is 18px with a line-height of 1.65. Metadata is 14px.
-Headings scale from 40px to 68px with a line-height of 1.05 and tracking of -0.035em.
+The error page uses 18px body text with a line-height of 1.65.
+Its heading scales from 40px to 68px, with a line-height of 1.05 and tracking of -0.035em.
 The shell is at most 1120px wide, excluding outer padding.
-Biography text has a maximum width of 62 characters.
-The desktop portrait is 224px wide. The mobile portrait is 128px wide.
-At or below 48rem, the opening and project list use one column.
+The table specifies the home page sizes.
+
+| Element | Above 48rem | At or below 48rem |
+| --- | --- | --- |
+| Portrait | 160px | 80px |
+| Gap between portrait and text | 32px | 16px |
+| Name, weight 600 | 44px | 28px |
+| Role | 28px | 16px |
+| Biography | 22px to 36px | 22px |
+| Location and availability | 16px to 24px | 16px |
+| Action links | 16px to 24px | 16px |
+| Navigation and footer | 16px to 22px | 14px |
+
+The biography has a maximum width of `44ch`.
+Use muted text for the role, location, and availability.
+
+Project pages use the same header, footer, and page padding as the home page.
+Project entries use linked names at 22px to 32px with a weight of 500.
+The year and summary use muted text at 16px to 22px.
+
+Project headings use the same size and weight as the name on the home page.
+The year and stack use muted text at 16px to 24px.
+Use the biography style for the overview. Use the home page action style for the links.
 
 ## 8. Interaction
 
@@ -123,7 +147,6 @@ The CV link, the GitHub link, the LinkedIn link, the repository link, and the li
 
 Measure body text, muted text, and every link state against the actual background.
 Normal text must reach 4.5:1 contrast. Large text must reach 3:1.
-Primary links use dark text on a white background.
 
 Rules:
 
@@ -153,8 +176,11 @@ The script fails the run when any of these conditions is true:
 1. `dist/` holds a `.js` file.
 2. The built HTML file is larger than 14 KB.
 3. The output holds a `<link rel="stylesheet">` element.
-4. The HTML links to a host other than the site, GitHub, or LinkedIn.
+4. The HTML links to a host other than the site, GitHub, or LinkedIn, except for the exact Mycroft URL below.
 5. A page has a script other than the Vercel Web Analytics bootstrap and loader, or either script is missing.
+
+Allow `https://mycroft-gules-nu.vercel.app/` only as the destination of an anchor link.
+Load no resource from that URL.
 
 ## 12. Deploy
 

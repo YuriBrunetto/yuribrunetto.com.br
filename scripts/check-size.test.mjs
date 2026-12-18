@@ -61,3 +61,14 @@ test('rejects a script from another host', (t) => {
   assert.match(result.stderr, analyticsError);
   assert.match(result.stderr, /index\.html references a third-party host: example\.com/);
 });
+
+test('allows the Mycroft link and rejects requests for external resources', (t) => {
+  const url = 'https://mycroft-gules-nu.vercel.app/';
+  const link = checkScripts(t, bootstrap + loader + `<a href="${url}">Live site</a>`);
+  assert.equal(link.status, 0, link.stderr);
+  for (const tag of [`<img src="${url}">`, `<a href="${url}other">Other</a>`]) {
+    const result = checkScripts(t, bootstrap + loader + tag);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /references a third-party host: mycroft-gules-nu.vercel.app/);
+  }
+});

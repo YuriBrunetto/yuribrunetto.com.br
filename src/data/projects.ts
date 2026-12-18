@@ -11,6 +11,17 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'mycroft',
+    name: 'Mycroft',
+    summary: 'A search tool for Steam deals in Brazil.',
+    paragraph:
+      'Mycroft helps players find games on sale on Steam in Brazil. You can filter games by price in Brazilian reais and by minimum discount. Share the link to show someone the same selection.',
+    year: '2026',
+    stack: 'Waku, React, TypeScript, Tailwind CSS',
+    repo: '',
+    live: 'https://mycroft-gules-nu.vercel.app/',
+  },
+  {
     slug: 'buildsquire',
     name: 'BuildSquire',
     summary: 'Always-on-top build-order overlay for Age of Empires II: Definitive Edition.',

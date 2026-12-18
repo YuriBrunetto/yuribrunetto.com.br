@@ -26,23 +26,25 @@ The site is a small set of static routes. It deploys to Vercel. The owner edits 
 
 - Routes: `/`, `/projects`, `/projects/<slug>`, and `/404`.
 - Astro 7 with the static output. Vercel builds it.
-- Only Vercel Web Analytics can run client JavaScript. No webfont. No third-party host.
+- Only Vercel Web Analytics can run client JavaScript. Load no webfont or resource from a third-party host.
 - The site is dark at all times, with no theme toggle.
-- One portrait image at `public/portrait.jpg`, 576×576, shown as a circle beside the text on desktop and above the text on mobile.
+- One 576×576 portrait at `public/portrait.jpg`. It appears as a circle to the left of the name and role.
 - The HTML budget is 14 KB for each page. The CSS budget is 4 KB.
 
 ## Brand Commitments
 
 The name "Yuri Brunetto" and the address `yuribrunetto.com.br` are fixed.
 The copy is English and plain. The page is for a person, not for a company.
-The visual direction follows Grok's dark product pages, with system sans-serif type and a portrait on the right.
+The home page uses a warm charcoal background and system sans-serif type.
+The portrait and name introduce the biography.
 
 ## Evidence on Hand
 
 - The biography, the location line, and the availability line in `src/data/site.ts`.
 - Availability for software engineering and software architecture roles.
 - The portrait at `public/portrait.jpg`.
-- Four project entries with GitHub links in `src/data/projects.ts`. The BuildSquire entry uses the public repository facts.
+- Five project entries in `src/data/projects.ts`. Mycroft appears first and links to its [live site](https://mycroft-gules-nu.vercel.app/).
+- The Mycroft repository is private. The other four entries link to GitHub. The BuildSquire entry uses the public repository facts.
 - The CV at `public/cv-yuri-brunetto.pdf`.
 - No testimonials, logos, or case studies. Future work must not invent them.
 

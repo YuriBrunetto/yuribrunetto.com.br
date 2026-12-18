@@ -15,8 +15,8 @@ const description = `Projects built by ${site.name}.`;
       projects.map((project) => (
         <li>
           <a href={`/projects/${project.slug}`}>{project.name}</a>
+          {project.year && <span class="project-year">{project.year}</span>}
           <span class="summary">{project.summary}</span>
-          {project.year && <span class="meta project-year">{project.year}</span>}
         </li>
       ))
     }
