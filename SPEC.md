@@ -115,22 +115,22 @@ The table specifies the home page sizes.
 | --- | --- | --- |
 | Portrait | 160px | 80px |
 | Gap between portrait and text | 32px | 16px |
-| Name, weight 600 | 44px | 28px |
-| Role | 28px | 16px |
-| Biography | 22px to 36px | 22px |
-| Location and availability | 16px to 24px | 16px |
-| Action links | 16px to 24px | 16px |
-| Navigation and footer | 16px to 22px | 14px |
+| Name, weight 600 | 36px | 28px |
+| Role | 20px | 16px |
+| Biography | 22px to 26px | 22px |
+| Location and availability | 16px to 18px | 16px |
+| Action links | 16px to 18px | 16px |
+| Navigation and footer | 16px | 14px |
 
 The biography has a maximum width of `44ch`.
 Use muted text for the role, location, and availability.
 
 Project pages use the same header, footer, and page padding as the home page.
-Project entries use linked names at 22px to 32px with a weight of 500.
-The year and summary use muted text at 16px to 22px.
+Project entries use linked names at 22px to 24px with a weight of 500.
+The year and summary use muted text at 16px to 18px.
 
 Project headings use the same size and weight as the name on the home page.
-The year and stack use muted text at 16px to 24px.
+The year and stack use muted text at 16px to 18px.
 Use the biography style for the overview. Use the home page action style for the links.
 
 ## 8. Interaction
